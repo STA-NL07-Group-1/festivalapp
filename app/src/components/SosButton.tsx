@@ -1,5 +1,6 @@
 // SOS-knop: 2 seconden ingedrukt houden, dan een bevestigingsscherm.
 import { useCallback, useRef, useState, type FormEvent } from 'react'
+import { PhoneIcon } from './icons'
 import { api, ApiError, type SosAlert } from '../api/client'
 import { useI18n } from '../i18n'
 import { useRealtime } from '../state/session'
@@ -71,7 +72,8 @@ export function SosButton({ position }: { position: GeolocationCoordinates | nul
 
       <Sheet open={open} onClose={() => setOpen(false)} title={t('sos.title')}>
         <a className="button danger block" href="tel:112">
-          📞 {t('sos.call112')}
+          <PhoneIcon width={20} height={20} />
+          {t('sos.call112')}
         </a>
         {alert ? (
           <div className="sos-status" role="status">

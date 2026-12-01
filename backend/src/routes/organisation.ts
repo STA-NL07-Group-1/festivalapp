@@ -257,7 +257,7 @@ export function organisationRoutes(r: Router, deps: Deps): void {
           en: `${String(performance.artist)} ${STATUS_TEXT[String(performance.status)]?.en ?? 'has changed'}`,
         },
         tag: `performance-${id}`,
-        url: '/?tab=timetable',
+        url: '/?tab=kalender',
       },
       'timetable',
     )

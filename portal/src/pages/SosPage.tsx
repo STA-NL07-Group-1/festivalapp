@@ -53,7 +53,7 @@ export function SosPage() {
         <p className="muted">Nieuwe meldingen verschijnen direct. Bij levensgevaar: schakel 112 in.</p>
       </header>
       {alerts.error ? <p className="error">Kon meldingen niet laden.</p> : null}
-      {sorted.length === 0 && !alerts.loading && <p className="empty">Geen openstaande meldingen. 🎉</p>}
+      {sorted.length === 0 && !alerts.loading && <p className="empty">Geen openstaande meldingen.</p>}
       <div className="cards">
         {sorted.map((a) => (
           <article key={a.id} className={`card sos ${a.status}`}>
@@ -70,7 +70,7 @@ export function SosPage() {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                📍 {a.latitude.toFixed(5)}, {a.longitude.toFixed(5)} — open kaart
+                {a.latitude.toFixed(5)}, {a.longitude.toFixed(5)} — open kaart
               </a>
             ) : (
               <p className="muted">Geen locatie meegestuurd</p>

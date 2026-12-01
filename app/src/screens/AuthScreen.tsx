@@ -19,8 +19,7 @@ function AuthFrame({ children }: { children: ReactNode }) {
   const { setLocale } = useSession()
   return (
     // Het inlogscherm is altijd 'nacht': het eerste wat je ziet is de festivalsfeer
-    <main className="auth" data-theme="dark">
-      <div className="beams" aria-hidden="true" />
+    <main className="auth">
       <div className="auth-lang">
         <Segmented
           label="Taal / Language"

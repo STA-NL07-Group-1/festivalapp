@@ -46,7 +46,7 @@ function EditFestival({ festival, onSaved }: { festival: Festival; onSaved: (fes
           <input name="endsAt" type="datetime-local" required defaultValue={toLocalInput(festival.endsAt)} />
         </label>
       </div>
-      <p className="muted small">Na de einddatum kunnen bezoekers niet meer bij de kaart, de timetable en de andere gegevens van dit festival.</p>
+      <p className="muted small">Na de einddatum kunnen bezoekers niet meer bij de kaart, de kalender en de andere gegevens van dit festival.</p>
       {error && (
         <p className="error" role="alert">
           {error}

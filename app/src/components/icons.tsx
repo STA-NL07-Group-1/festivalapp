@@ -104,3 +104,54 @@ export const GroupIcon = (p: SVGProps<SVGSVGElement>) => (
     <path d="M2 20c0-3.3 2.7-5 6-5s6 1.7 6 5M14 15.2c.6-.1 1.3-.2 2-.2 3.3 0 6 1.7 6 5" />
   </svg>
 )
+
+/* ----- Iconen in plaats van emoji (menu's, SOS, scannen) ----- */
+const icon = (paths: string[]) =>
+  function Icon(p: SVGProps<SVGSVGElement>) {
+    return (
+      <svg {...base(p)}>
+        {paths.map((d) => (
+          <path key={d} d={d} />
+        ))}
+      </svg>
+    )
+  }
+
+/** Plattegrond (opengevouwen kaart), ook gebruikt in de tabbalk */
+export const MapFoldIcon = icon(['M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z', 'M9 4v14M15 6v14'])
+export const HelpIcon = icon(['M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z', 'M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6', 'M12 17h.01'])
+export const RulesIcon = icon(['M7 3h10a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z', 'M9 8h6M9 12h6M9 16h4'])
+export const BagIcon = icon(['M4 8h16v12H4z', 'M9 8V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3', 'M4 13h16'])
+export const ChatIcon = icon(['M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4A8 8 0 1 1 20 12z'])
+export const TicketIcon = icon(['M3 8a2 2 0 0 0 0 4v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4a2 2 0 0 0 0-4V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2z', 'M14 4v16'])
+export const UserIcon = icon(['M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z', 'M4 21a8 8 0 0 1 16 0'])
+export const SettingsIcon = icon([
+  'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',
+  'M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z',
+])
+export const ToolIcon = icon(['M14.7 6.3a4 4 0 0 0 5 5L21 13l-8 8-3-3 8-8-1.3-1.3a4 4 0 0 1-5-5L13 2l1.7 4.3z', 'M3 21l6-6'])
+export const HeartIcon = icon(['M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z'])
+export const LockIcon = icon(['M6 11h12v10H6z', 'M8 11V7a4 4 0 0 1 8 0v4'])
+export const PhoneIcon = icon(['M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z'])
+export const CameraIcon = icon(['M4 7h3l2-3h6l2 3h3v13H4z', 'M12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8z'])
+export const AlertIcon = icon(['M12 3 2 20h20z', 'M12 10v4M12 17h.01'])
+export const CheckIcon = icon(['M5 12l5 5L20 7'])
+export const WalkIcon = icon(['M13 3a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z', 'M10 21l2-6 3 3v3M8 12l3-4 3 2 3 1M11 8l-1 5'])
+
+/* ----- Podia: elk podium een eigen icoon in plaats van een eigen kleur ----- */
+const STAGE_PATHS = [
+  ['M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z', 'M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4'],
+  ['M3 20 12 4l9 16z', 'M9 20l3-6 3 6'],
+  ['M12 3 7 10h3l-4 6h12l-4-6h3z', 'M12 16v5'],
+  ['M4 15v-3a8 8 0 0 1 16 0v3', 'M4 15h3v5H4zM17 15h3v5h-3z'],
+  ['M9 18V5l11-2v13', 'M9 18a3 3 0 1 1-3-3 3 3 0 0 1 3 3zM20 16a3 3 0 1 1-3-3 3 3 0 0 1 3 3z'],
+  ['M12 3v4M12 17v4M3 12h4M17 12h4', 'M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z'],
+]
+/** Icoon van een podium op volgorde (het eerste podium is altijd de zon, enzovoort) */
+export const StageIcon = ({ index, ...p }: SVGProps<SVGSVGElement> & { index: number }) => (
+  <svg {...base(p)}>
+    {STAGE_PATHS[((index % STAGE_PATHS.length) + STAGE_PATHS.length) % STAGE_PATHS.length]!.map((d) => (
+      <path key={d} d={d} />
+    ))}
+  </svg>
+)

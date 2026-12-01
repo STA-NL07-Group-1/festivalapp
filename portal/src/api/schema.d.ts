@@ -513,7 +513,10 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Meld je aan voor een show met beperkte plekken */
+        /**
+         * Meld je aan voor een optreden
+         * @description Kan bij elk optreden dat niet is geannuleerd. Heeft het optreden een maximum (signupCapacity), dan geeft een volle show 409.
+         */
         post: operations["signUpForShow"];
         /** Meld je af voor een show */
         delete: operations["cancelSignup"];

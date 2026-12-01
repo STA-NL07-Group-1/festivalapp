@@ -1,7 +1,7 @@
 import QRCode from 'qrcode'
 import { useCallback, useState, type FormEvent, type ReactNode } from 'react'
 import { api, ApiError, type Friend, type FriendCode, type FriendLocation, type Group } from '../api/client'
-import { BellOffIcon, ChevronIcon, GroupIcon, PlusIcon, UsersIcon } from '../components/icons'
+import { BellOffIcon, CameraIcon, ChevronIcon, GroupIcon, PlusIcon, UsersIcon } from '../components/icons'
 import { MuteOptions, MuteSheet } from '../components/MuteSheet'
 import { SharedMedia } from '../components/SharedMedia'
 import { QrScanner } from '../components/QrScanner'
@@ -122,7 +122,7 @@ export function FriendsScreen({
   const myCode = useAsync(async () => {
     if (!adding) return null
     const code = await api.post<FriendCode>('/friend-codes')
-    const qr = await QRCode.toDataURL(code.qrPayload, { margin: 1, width: 240, color: { dark: '#0f0920', light: '#ffffff' } })
+    const qr = await QRCode.toDataURL(code.qrPayload, { margin: 1, width: 240, color: { dark: '#17151f', light: '#ffffff' } })
     return { ...code, qr }
   }, [adding, codeVersion]).data
 
@@ -369,7 +369,8 @@ export function FriendsScreen({
             />
           ) : (
             <button type="button" className="button" onClick={() => setScanning(true)}>
-              📷 {t('friends.scan')}
+              <CameraIcon width={20} height={20} />
+              {t('friends.scan')}
             </button>
           )}
         </div>

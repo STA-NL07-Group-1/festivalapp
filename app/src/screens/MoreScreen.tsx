@@ -1,6 +1,19 @@
-import { useEffect, useState, type FormEvent } from 'react'
+import { useEffect, useState, type FormEvent, type ReactNode } from 'react'
 import { api, ApiError } from '../api/client'
-import { ChevronIcon } from '../components/icons'
+import {
+  BagIcon,
+  ChatIcon,
+  ChevronIcon,
+  HeartIcon,
+  HelpIcon,
+  LockIcon,
+  MapFoldIcon,
+  RulesIcon,
+  SettingsIcon,
+  TicketIcon,
+  ToolIcon,
+  UserIcon,
+} from '../components/icons'
 import { AddTicketForm, FestivalList } from '../components/festival'
 import { BackLink, ErrorNote, Screen, Segmented, Toast, Toggle } from '../components/ui'
 import { useI18n } from '../i18n'
@@ -12,13 +25,11 @@ import { LegalScreen } from './LegalScreen'
 type View = 'menu' | 'festivals' | 'account' | 'settings' | 'assistant' | 'codeOfConduct' | 'privacyPolicy' | FestivalInfoView
 
 /** Eén regel in het menu van Meer */
-function MenuRow({ emoji, label, detail, onClick }: { emoji: string; label: string; detail?: string; onClick: () => void }) {
+function MenuRow({ icon, label, detail, onClick }: { icon: ReactNode; label: string; detail?: string; onClick: () => void }) {
   return (
     <li>
       <button type="button" className="row" onClick={onClick}>
-        <span className="emoji" aria-hidden="true">
-          {emoji}
-        </span>
+        <span className="row-icon">{icon}</span>
         <span className="grow">
           {label}
           {detail && <span className="muted small">{detail}</span>}
@@ -53,11 +64,11 @@ export function MoreScreen() {
         <>
           <h2 className="list-title">{festival.name}</h2>
           <ul className="list">
-            <MenuRow emoji="🗺️" label={t('info.siteMap')} onClick={() => setView('plattegrond')} />
-            <MenuRow emoji="❓" label={t('info.faq')} onClick={() => setView('faq')} />
-            <MenuRow emoji="📜" label={t('info.houseRules')} onClick={() => setView('huisregels')} />
-            <MenuRow emoji="🧳" label={t('info.lostItems')} onClick={() => setView('gevonden')} />
-            <MenuRow emoji="💬" label={t('more.assistant')} onClick={() => setView('assistant')} />
+            <MenuRow icon={<MapFoldIcon />} label={t('info.siteMap')} onClick={() => setView('plattegrond')} />
+            <MenuRow icon={<HelpIcon />} label={t('info.faq')} onClick={() => setView('faq')} />
+            <MenuRow icon={<RulesIcon />} label={t('info.houseRules')} onClick={() => setView('huisregels')} />
+            <MenuRow icon={<BagIcon />} label={t('info.lostItems')} onClick={() => setView('gevonden')} />
+            <MenuRow icon={<ChatIcon />} label={t('more.assistant')} onClick={() => setView('assistant')} />
           </ul>
         </>
       )}
@@ -65,18 +76,18 @@ export function MoreScreen() {
       <h2 className="list-title">{t('more.you')}</h2>
       <ul className="list">
         <MenuRow
-          emoji="🎟️"
+          icon={<TicketIcon />}
           label={t('more.festivals')}
           detail={festival ? festival.name : t('festival.none.short')}
           onClick={() => setView('festivals')}
         />
-        <MenuRow emoji="👤" label={t('more.account')} detail={me?.displayName} onClick={() => setView('account')} />
-        <MenuRow emoji="⚙️" label={t('more.settings')} onClick={() => setView('settings')} />
+        <MenuRow icon={<UserIcon />} label={t('more.account')} detail={me?.displayName} onClick={() => setView('account')} />
+        <MenuRow icon={<SettingsIcon />} label={t('more.settings')} onClick={() => setView('settings')} />
         {staff && (
           <li>
             <a className="row" href="/beheer/">
-              <span className="emoji" aria-hidden="true">
-                🛠️
+              <span className="row-icon">
+                <ToolIcon />
               </span>
               <span className="grow">{t('more.portal')}</span>
               <ChevronIcon />
@@ -87,8 +98,8 @@ export function MoreScreen() {
 
       <h2 className="list-title">{t('more.about')}</h2>
       <ul className="list">
-        <MenuRow emoji="🤝" label={t('legal.codeOfConduct')} onClick={() => setView('codeOfConduct')} />
-        <MenuRow emoji="🔒" label={t('legal.privacyPolicy')} onClick={() => setView('privacyPolicy')} />
+        <MenuRow icon={<HeartIcon />} label={t('legal.codeOfConduct')} onClick={() => setView('codeOfConduct')} />
+        <MenuRow icon={<LockIcon />} label={t('legal.privacyPolicy')} onClick={() => setView('privacyPolicy')} />
       </ul>
     </Screen>
   )

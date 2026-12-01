@@ -123,7 +123,7 @@ function usePrefersDark(): boolean {
 
 function applyTheme(dark: boolean) {
   document.documentElement.dataset.theme = dark ? 'dark' : 'light'
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#0f0920' : '#f6f3fb')
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#100f15' : '#f6f5f9')
 }
 
 export function SessionProvider({ children }: { children: ReactNode }) {

@@ -1,5 +1,6 @@
 // Alles rond het kiezen van een festival en het toevoegen van een ticket.
 import { useState, type FormEvent } from 'react'
+import { TicketIcon } from './icons'
 import { ApiError, type Festival } from '../api/client'
 import { useI18n } from '../i18n'
 import { formatDateRange } from '../lib/format'
@@ -103,8 +104,8 @@ export function FestivalList({ onChosen }: { onChosen?: () => void }) {
               disabled={!online && f.id !== festival?.id}
               onClick={() => void choose(f.id)}
             >
-              <span className="emoji" aria-hidden="true">
-                🎪
+              <span className="row-icon">
+                <TicketIcon />
               </span>
               <span className="grow">
                 <strong>{f.name}</strong>
@@ -123,7 +124,7 @@ export function FestivalList({ onChosen }: { onChosen?: () => void }) {
 }
 
 /**
- * Balk boven de kaart, timetable en meldingen: bij welk festival kijk je?
+ * Balk boven de kaart, kalender en meldingen: bij welk festival kijk je?
  * Alleen zichtbaar als je bij meer dan één festival hoort; tik erop om te kiezen.
  */
 export function FestivalBar() {
@@ -134,7 +135,7 @@ export function FestivalBar() {
   return (
     <>
       <button type="button" className="festival-bar" onClick={() => setOpen(true)} aria-haspopup="dialog">
-        <span aria-hidden="true">🎪</span>
+        <TicketIcon width={20} height={20} />
         <strong>{festival.name}</strong>
         <span className="festival-bar-action">{t('festival.switch')}</span>
       </button>

@@ -26,23 +26,27 @@ const CROWD_COLORS: Record<string, string> = {
 // Eigen markers met HTML, zodat we geen afbeeldingen van Leaflet nodig hebben
 const friendIcon = (name: string) =>
   L.divIcon({ className: 'marker-friend', html: `<span>${escapeHtml(initials(name))}</span>`, iconSize: [36, 36], iconAnchor: [18, 18] })
-const pinIcon = L.divIcon({ className: 'marker-pin', html: '<span>📍</span>', iconSize: [28, 28], iconAnchor: [14, 26] })
+// Kleine lijn-iconen als HTML, voor in de markers (geen emoji: die zien er per telefoon anders uit)
+const svg = (d: string) =>
+  `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`
+const PIN = svg('M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21zM12 7a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z')
+const pinIcon = L.divIcon({ className: 'marker-pin', html: `<span>${PIN}</span>`, iconSize: [28, 28], iconAnchor: [14, 26] })
 // Pin die nog in de wachtrij staat (geen bereik): doorzichtig, tot de server hem heeft
-const pendingPinIcon = L.divIcon({ className: 'marker-pin pending', html: '<span>📍</span>', iconSize: [28, 28], iconAnchor: [14, 26] })
+const pendingPinIcon = L.divIcon({ className: 'marker-pin pending', html: `<span>${PIN}</span>`, iconSize: [28, 28], iconAnchor: [14, 26] })
 const meIcon = L.divIcon({ className: 'marker-me', html: '<span></span>', iconSize: [20, 20], iconAnchor: [10, 10] })
 // Laatst bekende eigen positie (zonder actuele GPS): grijs in plaats van blauw
 const meLastIcon = L.divIcon({ className: 'marker-me last-known', html: '<span></span>', iconSize: [20, 20], iconAnchor: [10, 10] })
 
 // Kaartpunten van de organisatie: een vast teken per soort, zodat je ze ook zonder kleur herkent
 const POINT_SYMBOL: Record<MapPointKind, string> = {
-  wifi: '📶',
-  ehbo: '✚',
-  water: '💧',
+  wifi: svg('M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M2 9a15 15 0 0 1 20 0M12 19.5h.01'),
+  ehbo: svg('M12 5v14M5 12h14'),
+  water: svg('M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z'),
   toilet: 'WC',
-  ingang: '⇥',
-  uitgang: '⇤',
-  eten: '🍴',
-  activiteit: '★',
+  ingang: svg('M10 17l5-5-5-5M15 12H3M15 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4'),
+  uitgang: svg('M14 17l5-5-5-5M19 12H7M9 20H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h4'),
+  eten: svg('M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 3c-2 0-3 2.5-3 6h3v12'),
+  activiteit: svg('m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z'),
   oplaadpunt: '€',
   info: 'i',
 }
@@ -52,7 +56,7 @@ function pointIcon(kind: MapPointKind): L.DivIcon {
   if (!icon) {
     icon = L.divIcon({
       className: `marker-point ${kind}`,
-      html: `<span>${escapeHtml(POINT_SYMBOL[kind])}</span>`,
+      html: `<span>${POINT_SYMBOL[kind]}</span>`,
       iconSize: [30, 30],
       iconAnchor: [15, 15],
     })
@@ -290,7 +294,7 @@ export function MapScreen() {
                 key={stage.id}
                 center={[stage.latitude, stage.longitude]}
                 radius={22}
-                pathOptions={{ color: c ? CROWD_COLORS[c.level] : '#a79dc4', fillOpacity: 0.35, weight: 3 }}
+                pathOptions={{ color: c ? CROWD_COLORS[c.level] : '#9e99ad', fillOpacity: 0.35, weight: 3 }}
               >
                 <Tooltip direction="top" permanent className="stage-label">
                   {stage.name}

@@ -5,7 +5,7 @@ import { useAsync } from '../lib/useAsync'
 
 const ROLE_HELP: Record<FestivalRole, string> = {
   beheerder: 'Alles van dit festival, ook tickets en de festivalgegevens.',
-  organisatie: 'Mededelingen, timetable, kaartpunten en bezoekers.',
+  organisatie: 'Mededelingen, kalender, kaartpunten en bezoekers.',
   ehbo: 'Ziet SOS-meldingen met de locatie en handelt ze af.',
   beveiliging: 'Ziet SOS-meldingen met de locatie en handelt ze af.',
 }

@@ -1,30 +1,54 @@
-/* Beheerportal — zelfde kleuren als de app, rustiger en voor een groot scherm. */
+/* Beheerportal: zelfde palet als de app (Violet), rustiger en voor een groot scherm.
+   Licht of donker volgt de instelling van de computer. */
 :root {
-  --pink: #ff2fb4;
-  --purple: #a43cf0;
-  --blue: #2a6dff;
-  --gradient: linear-gradient(135deg, var(--pink), var(--purple) 55%, var(--blue));
-  /* Donkerder verloop voor vlakken met witte tekst (minstens 4.5:1) */
-  --gradient-strong: linear-gradient(135deg, #c4127f, #8e2bd6 55%, #1f5ae0);
-  --bg: #f7f5fc;
+  --bg: #f6f5f9;
   --surface: #fff;
-  --surface-2: #efeaf9;
-  --border: #ded6ef;
+  --surface-2: #eeecf3;
+  --border: #e4e1ec;
   /* Rand van invoervelden, minstens 3:1 tegen wit */
-  --field-border: #857c9f;
-  --text: #1a1233;
-  --muted: #6b6188;
-  --accent: #8a2be2;
+  --field-border: #8c879c;
+  --text: #17151f;
+  --muted: #605c70;
+  /* Violet: knoppen en het actieve menu-item. Witte tekst erop: 6.4:1 */
+  --accent: #5b3fd9;
+  --accent-tint: #ece8fd;
+  --on-accent: #fff;
   /* Alle drie minstens 4.5:1 op wit, als tekst én als achtergrond voor witte tekst */
-  --danger: #c8202f;
-  --warning: #b45309;
+  --danger: #c5221f;
+  /* Rood voor vlakken met witte tekst, in licht en donker */
+  --danger-strong: #c5221f;
+  --danger-tint: #fce8e6;
+  --warning: #8f5400;
+  --warning-tint: #fdf0dc;
   --success: #15803d;
+  --success-tint: #e3f4e8;
   --radius: 14px;
   font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   line-height: 1.45;
   color: var(--text);
   background: var(--bg);
   color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #100f15;
+    --surface: #1b1922;
+    --surface-2: #24212d;
+    --border: #2c2936;
+    --field-border: #6e6880;
+    --text: #f2f1f6;
+    --muted: #9e99ad;
+    --accent: #a594ff;
+    --accent-tint: #262046;
+    --on-accent: #100f15;
+    --danger: #ff6b5e;
+    --danger-tint: #3a1a18;
+    --warning: #f5b544;
+    --warning-tint: #3a2c10;
+    --success: #4ade80;
+    --success-tint: #12301d;
+    color-scheme: dark;
+  }
 }
 * {
   box-sizing: border-box;
@@ -115,12 +139,12 @@ textarea {
   cursor: pointer;
 }
 .button.primary {
-  background: var(--gradient-strong);
+  background: var(--accent);
   border: none;
-  color: white;
+  color: var(--on-accent);
 }
 .button.danger {
-  background: var(--danger);
+  background: var(--danger-strong);
   border: none;
   color: white;
 }
@@ -174,8 +198,8 @@ label {
   min-height: 100vh;
 }
 .sidebar {
-  background: #0f0920;
-  color: #f4f0ff;
+  background: var(--surface);
+  border-right: 1px solid var(--border);
   padding: 20px 14px;
   display: flex;
   flex-direction: column;
@@ -195,53 +219,69 @@ label {
   gap: 4px;
 }
 .festival-label {
-  font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: #c9c1e0;
-}
-.festival-switch select {
-  background: #1d1436;
-  color: #f4f0ff;
-  border-color: #8d83ab;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--muted);
 }
 .festival-switch .error {
-  color: #ffb4bd;
+  color: var(--danger);
   font-size: 0.85rem;
   margin: 0;
 }
 .sidebar nav {
   display: grid;
-  gap: 4px;
+  gap: 2px;
 }
 .sidebar nav button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   text-align: left;
-  padding: 10px 12px;
+  padding: 9px 12px;
   border-radius: 10px;
   border: none;
   background: transparent;
-  color: inherit;
+  color: var(--muted);
   font-weight: 600;
   cursor: pointer;
 }
-.sidebar nav button[aria-current='page'] {
-  background: var(--gradient-strong);
+.sidebar nav button svg {
+  flex-shrink: 0;
 }
+.sidebar nav button:hover {
+  background: var(--surface-2);
+  color: var(--text);
+}
+.sidebar nav button[aria-current='page'] {
+  background: var(--accent-tint);
+  color: var(--accent);
+}
+/* Open SOS-meldingen: het menu-item wordt rood, ook als je op een andere pagina bent */
 .sidebar nav button.alert:not([aria-current='page']) {
-  background: var(--danger);
+  background: var(--danger-tint);
+  color: var(--danger);
+}
+.nav-count {
+  margin-left: auto;
+  min-width: 22px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--danger-strong);
+  color: #fff;
+  font-size: 0.8rem;
+  text-align: center;
 }
 .who {
   margin-top: auto;
   display: grid;
   gap: 4px;
   font-size: 0.85rem;
-  color: #a79dc4;
+  color: var(--muted);
 }
 .link.danger {
   color: var(--danger);
 }
 .who .link {
-  color: #f4f0ff;
   text-align: left;
 }
 .main {
@@ -357,21 +397,21 @@ label {
 }
 .badge.open,
 .badge.nood {
-  background: var(--danger);
-  color: white;
+  background: var(--danger-tint);
+  color: var(--danger);
 }
 .badge.in_behandeling,
 .badge.waarschuwing {
-  background: var(--warning);
-  color: white;
+  background: var(--warning-tint);
+  color: var(--warning);
 }
 .badge.afgehandeld {
-  background: var(--success);
-  color: white;
+  background: var(--success-tint);
+  color: var(--success);
 }
 .card.sos.open {
   border: 2px solid var(--danger);
-  box-shadow: 0 0 0 4px rgb(220 38 38 / 0.12);
+  box-shadow: 0 0 0 4px var(--danger-tint);
 }
 .card.sos.afgehandeld {
   opacity: 0.6;
@@ -415,11 +455,11 @@ label {
 }
 .level.selected {
   border-color: var(--accent);
-  background: var(--surface-2);
+  background: var(--accent-tint);
 }
 .level.nood.selected {
   border-color: var(--danger);
-  background: #fef2f2;
+  background: var(--danger-tint);
 }
 
 /* tabel */
@@ -475,10 +515,10 @@ label {
   color: var(--success);
 }
 .crowd.gemiddeld .big {
-  color: #a16207;
+  color: var(--warning);
 }
 .crowd.druk .big {
-  color: #c2410c;
+  color: var(--danger);
 }
 .crowd.vol .big {
   color: var(--danger);
@@ -492,7 +532,7 @@ label {
 .meter span {
   display: block;
   height: 100%;
-  background: var(--gradient);
+  background: var(--accent);
 }
 
 /* inloggen */
@@ -500,7 +540,7 @@ label {
   min-height: 100vh;
   display: grid;
   place-items: center;
-  background: #0f0920;
+  background: var(--bg);
   padding: 20px;
 }
 .login .card {
@@ -539,7 +579,7 @@ label {
   height: 14px;
   border-radius: 50%;
   background: #ffffff;
-  border: 3px solid #170f2e;
+  border: 3px solid #17151f;
 }
 .field-label {
   font-weight: 600;
@@ -564,8 +604,8 @@ details summary {
   min-width: 200px;
 }
 .badge.vip {
-  background: #6d28d9;
-  color: #ffffff;
+  background: var(--accent);
+  color: var(--on-accent);
 }
 .badge.plain {
   background: var(--surface-2);

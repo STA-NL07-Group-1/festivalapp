@@ -62,7 +62,7 @@ export function UsersPage({ me }: { me: Me }) {
         <form className="card form" onSubmit={(e) => void submitBlock(e)}>
           <h2>{blocking.displayName} blokkeren</h2>
           <p className="muted">
-            Deze bezoeker kan niet meer bij dit festival: geen kaart, timetable of mededelingen. Het account, de vrienden en de chats blijven bestaan.
+            Deze bezoeker kan niet meer bij dit festival: geen kaart, kalender of mededelingen. Het account, de vrienden en de chats blijven bestaan.
             Schrijf een korte, neutrale reden. Geen details over het incident: die horen niet in de app.
           </p>
           <label>

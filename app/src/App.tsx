@@ -5,7 +5,7 @@ import { api, type Announcement, type Friend, type Group, type Message } from '.
 import { FestivalBar, NoFestivalScreen } from './components/festival'
 import { MessageToast, type IncomingToast } from './components/MessageToast'
 import { Toast } from './components/ui'
-import { BellIcon, CalendarIcon, MapIcon, MenuIcon, UsersIcon } from './components/icons'
+import { AlertIcon, BellIcon, CalendarIcon, MapFoldIcon, MenuIcon, UsersIcon } from './components/icons'
 import { useI18n } from './i18n'
 import { isMuted } from './lib/mute'
 import { flushOutbox, useOutbox } from './lib/outbox'
@@ -20,13 +20,13 @@ import { FriendsScreen } from './screens/FriendsScreen'
 import { MapScreen } from './screens/MapScreen'
 import { MoreScreen } from './screens/MoreScreen'
 import { NewsScreen, announcementText } from './screens/NewsScreen'
-import { TimetableScreen } from './screens/TimetableScreen'
+import { CalendarScreen } from './screens/CalendarScreen'
 import { SessionProvider, useRealtime, useSession } from './state/session'
 
-type Tab = 'kaart' | 'timetable' | 'vrienden' | 'meldingen' | 'meer'
-const TABS: Tab[] = ['kaart', 'timetable', 'vrienden', 'meldingen', 'meer']
+type Tab = 'kaart' | 'kalender' | 'vrienden' | 'meldingen' | 'meer'
+const TABS: Tab[] = ['kaart', 'kalender', 'vrienden', 'meldingen', 'meer']
 // Deze tabbladen horen bij één festival. Vrienden en Meer horen bij je account.
-const FESTIVAL_TABS: Tab[] = ['kaart', 'timetable', 'meldingen']
+const FESTIVAL_TABS: Tab[] = ['kaart', 'kalender', 'meldingen']
 const DISMISSED_KEY = 'festivalapp.dismissedEmergencies'
 const OUTBOX_RETRY_MS = 15_000
 
@@ -40,7 +40,8 @@ interface DeepLink {
 /** Deep link uit een adres: ?vriend=CODE (QR), ?tab=…, ?chat=<userId> en ?group=<groupId> (pushmelding) */
 function parseLink(search: string): DeepLink {
   const params = new URLSearchParams(search)
-  const tab = params.get('tab')
+  // Oude links (?tab=timetable) uit eerdere pushmeldingen openen gewoon de kalender
+  const tab = params.get('tab') === 'timetable' ? 'kalender' : params.get('tab')
   return {
     friendCode: params.get('vriend'),
     chatWith: params.get('chat'),
@@ -123,7 +124,7 @@ function Shell() {
   const [tab, setTab] = useState<Tab>(deepLink.friendCode ? 'vrienden' : (deepLink.tab ?? 'kaart'))
   // Open gesprek (vriend of groep); dan staat de chat over het hele scherm
   const [chatWith, setChatWith] = useState<Conversation | null>(null)
-  const [timetableFriend, setTimetableFriend] = useState<string | null>(null)
+  const [calendarFriend, setCalendarFriend] = useState<string | null>(null)
   const [dismissed, setDismissed] = useState<string[]>(readDismissed)
   const [unread, setUnread] = useState(0)
   // Ongelezen chatberichten (getal op het app-icoon en bij Vrienden)
@@ -278,14 +279,14 @@ function Shell() {
 
   const labels: Record<Tab, string> = {
     kaart: t('tab.map'),
-    timetable: t('tab.timetable'),
+    kalender: t('tab.timetable'),
     vrienden: t('tab.friends'),
     meldingen: t('tab.news'),
     meer: t('tab.more'),
   }
-  const icons: Record<Tab, typeof MapIcon> = {
-    kaart: MapIcon,
-    timetable: CalendarIcon,
+  const icons: Record<Tab, typeof BellIcon> = {
+    kaart: MapFoldIcon,
+    kalender: CalendarIcon,
     vrienden: UsersIcon,
     meldingen: BellIcon,
     meer: MenuIcon,
@@ -300,7 +301,10 @@ function Shell() {
       )}
       {emergency && (
         <div className="emergency-banner" role="alert">
-          <strong>⚠️ {announcementText(emergency, locale).title}</strong>
+          <strong>
+            <AlertIcon width={22} height={22} />
+            {announcementText(emergency, locale).title}
+          </strong>
           <p>{announcementText(emergency, locale).body}</p>
           <button type="button" className="button small" onClick={() => dismiss(emergency.id)}>
             {t('news.dismiss')}
@@ -322,7 +326,7 @@ function Shell() {
             {/* key: bij een ander festival beginnen deze schermen opnieuw, zodat er niets van het vorige festival blijft staan */}
             <Fragment key={festivalId ?? 'geen'}>
               {tab === 'kaart' && <MapScreen />}
-              {tab === 'timetable' && <TimetableScreen key={timetableFriend ?? 'own'} initialFriend={timetableFriend} />}
+              {tab === 'kalender' && <CalendarScreen key={calendarFriend ?? 'own'} initialFriend={calendarFriend} />}
             </Fragment>
             {tab === 'vrienden' && (
               <FriendsScreen
@@ -331,8 +335,8 @@ function Shell() {
                 onOpenGroup={openGroup}
                 onOpenTimetable={(id) =>
                   withTransition(() => {
-                    setTimetableFriend(id)
-                    setTab('timetable')
+                    setCalendarFriend(id)
+                    setTab('kalender')
                   })
                 }
               />

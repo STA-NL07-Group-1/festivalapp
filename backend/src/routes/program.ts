@@ -107,9 +107,12 @@ export function programRoutes(r: Router, deps: Deps): void {
         [id],
       )
       const p = perf.rows[0]
-      if (!p || p.signup_capacity === null || p.status === 'geannuleerd') throw notFound()
-      const count = await tx.query<{ n: number }>('SELECT count(*)::int AS n FROM show_signups WHERE performance_id = $1', [id])
-      if ((count.rows[0]?.n ?? 0) >= p.signup_capacity) throw conflict('Deze show is vol.')
+      if (!p || p.status === 'geannuleerd') throw notFound()
+      // Zonder maximum (signup_capacity NULL) kan iedereen zich aanmelden
+      if (p.signup_capacity !== null) {
+        const count = await tx.query<{ n: number }>('SELECT count(*)::int AS n FROM show_signups WHERE performance_id = $1', [id])
+        if ((count.rows[0]?.n ?? 0) >= p.signup_capacity) throw conflict('Deze show is vol.')
+      }
       const inserted = await tx.query(
         'INSERT INTO show_signups (user_id, performance_id) VALUES ($1, $2) ON CONFLICT DO NOTHING RETURNING *',
         [user.id, id],
