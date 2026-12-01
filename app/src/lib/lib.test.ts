@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import type { Performance } from '../api/client'
 import { extractFriendCode } from '../screens/FriendsScreen'
-import { groupByDay } from '../screens/TimetableScreen'
+import { dayPlan, groupByDay } from './calendar'
 import { distanceM, festivalDay, formatDateRange, formatDay, initials } from './format'
 
 describe('vriendcodes uit QR of tekst', () => {
@@ -43,20 +43,44 @@ describe('formatteren', () => {
   })
 })
 
-describe('timetable', () => {
-  const p = (id: string, startsAt: string): Performance => ({
+describe('kalender', () => {
+  const p = (id: string, startsAt: string, endsAt = startsAt, status: Performance['status'] = 'gepland'): Performance => ({
     id,
     stageId: 's',
     artist: id,
     startsAt,
-    endsAt: startsAt,
-    status: 'gepland',
+    endsAt,
+    status,
   })
 
   it('groepeert per dag en sorteert op tijd', () => {
     const days = groupByDay([p('b', '2026-06-20T20:00:00Z'), p('a', '2026-06-20T14:00:00Z'), p('c', '2026-06-21T14:00:00Z')])
     expect([...days.keys()]).toEqual(['2026-06-20', '2026-06-21'])
     expect(days.get('2026-06-20')!.map((x) => x.id)).toEqual(['a', 'b'])
+  })
+
+  it('mijn dag: vrije tijd tussen optredens en een waarschuwing bij overlap', () => {
+    const plan = dayPlan([
+      p('c', '2026-06-20T17:00:00Z', '2026-06-20T18:00:00Z'),
+      p('a', '2026-06-20T14:00:00Z', '2026-06-20T15:00:00Z'),
+      p('b', '2026-06-20T15:45:00Z', '2026-06-20T17:15:00Z'),
+    ])
+    expect(plan.map((i) => (i.kind === 'act' ? i.performance.id : i.kind === 'free' ? `vrij ${i.minutes}` : `overlap ${i.first.id}-${i.second.id}`))).toEqual([
+      'a',
+      'vrij 45',
+      'b',
+      'overlap b-c',
+      'c',
+    ])
+  })
+
+  it('mijn dag: een geannuleerd optreden geeft geen overlap', () => {
+    const plan = dayPlan([
+      p('a', '2026-06-20T14:00:00Z', '2026-06-20T15:00:00Z'),
+      p('x', '2026-06-20T14:30:00Z', '2026-06-20T15:30:00Z', 'geannuleerd'),
+      p('b', '2026-06-20T15:00:00Z', '2026-06-20T16:00:00Z'),
+    ])
+    expect(plan.map((i) => i.kind)).toEqual(['act', 'act', 'act'])
   })
 })
 

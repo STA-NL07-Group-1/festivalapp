@@ -4,16 +4,16 @@ import { PositionPicker } from '../components/PositionPicker'
 import { useAsync } from '../lib/useAsync'
 
 const KINDS: { value: MapPointKind; label: string }[] = [
-  { value: 'wifi', label: '📶 Wifi' },
-  { value: 'ehbo', label: '✚ EHBO' },
-  { value: 'water', label: '💧 Water' },
-  { value: 'toilet', label: 'WC Toilet' },
-  { value: 'ingang', label: '⇥ Ingang' },
-  { value: 'uitgang', label: '⇤ Uitgang' },
-  { value: 'eten', label: '🍴 Eten en drinken' },
-  { value: 'activiteit', label: '★ Activiteit' },
-  { value: 'oplaadpunt', label: '€ Oplaadpunt bandjes' },
-  { value: 'info', label: 'i Informatie' },
+  { value: 'wifi', label: 'Wifi' },
+  { value: 'ehbo', label: 'EHBO' },
+  { value: 'water', label: 'Water' },
+  { value: 'toilet', label: 'Toilet' },
+  { value: 'ingang', label: 'Ingang' },
+  { value: 'uitgang', label: 'Uitgang' },
+  { value: 'eten', label: 'Eten en drinken' },
+  { value: 'activiteit', label: 'Activiteit' },
+  { value: 'oplaadpunt', label: 'Oplaadpunt bandjes' },
+  { value: 'info', label: 'Informatie' },
 ]
 const kindLabel = (kind: MapPointKind) => KINDS.find((k) => k.value === kind)?.label ?? kind
 
@@ -150,7 +150,7 @@ export function MapPointsPage() {
             </p>
           </div>
           <button type="button" className="button" onClick={takeMyLocation} disabled={locating}>
-            {locating ? 'Locatie zoeken…' : '📍 Mijn huidige locatie gebruiken'}
+            {locating ? 'Locatie zoeken…' : 'Mijn huidige locatie gebruiken'}
           </button>
           {/* Voor wie de kaart niet kan bedienen (toetsenbord, schermlezer): zelf invullen blijft mogelijk */}
           <details>

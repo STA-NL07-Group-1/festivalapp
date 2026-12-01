@@ -529,15 +529,17 @@ describe.skipIf(!databaseUrl)('backend', () => {
       expect((await api('GET', `/friends/${b.id}/timetable`, { token: a.accessToken })).status).toBe(200)
     })
 
-    it('aanmelden voor een show: één keer, en niet voor een gewone show', async () => {
+    it('aanmelden voor een show: één keer, ook zonder maximum', async () => {
       const a = await register('Yara')
       const perfs = (await api('GET', '/performances', { token: a.accessToken })).body as { id: string; signupCapacity: number | null }[]
       const limited = perfs.find((p) => p.signupCapacity)!
       const normal = perfs.find((p) => !p.signupCapacity)!
       expect((await api('POST', `/performances/${limited.id}/signup`, { token: a.accessToken })).status).toBe(201)
       expect((await api('POST', `/performances/${limited.id}/signup`, { token: a.accessToken })).status).toBe(409)
-      expect((await api('POST', `/performances/${normal.id}/signup`, { token: a.accessToken })).status).toBe(404)
-      expect((await api('GET', '/me/signups', { token: a.accessToken })).body).toHaveLength(1)
+      // Zonder maximum kun je je ook aanmelden, en de tweede keer is dubbel
+      expect((await api('POST', `/performances/${normal.id}/signup`, { token: a.accessToken })).status).toBe(201)
+      expect((await api('POST', `/performances/${normal.id}/signup`, { token: a.accessToken })).status).toBe(409)
+      expect((await api('GET', '/me/signups', { token: a.accessToken })).body).toHaveLength(2)
     })
   })
 

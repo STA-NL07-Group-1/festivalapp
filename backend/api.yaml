@@ -1152,7 +1152,8 @@ paths:
     post:
       tags: [timetable]
       operationId: signUpForShow
-      summary: Meld je aan voor een show met beperkte plekken
+      summary: Meld je aan voor een optreden
+      description: Kan bij elk optreden dat niet is geannuleerd. Heeft het optreden een maximum (signupCapacity), dan geeft een volle show 409.
       responses:
         '201':
           description: Aangemeld
@@ -1166,7 +1167,7 @@ paths:
         '401': { $ref: '#/components/responses/Unauthorized' }
         '404': { $ref: '#/components/responses/NotFound' }
         '409':
-          description: Vol, of je bent al aangemeld
+          description: Vol (alleen bij een maximum), of je bent al aangemeld
           content:
             application/json:
               schema: { $ref: '#/components/schemas/Error' }

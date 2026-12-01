@@ -74,7 +74,7 @@ export function PositionPicker({ value, onChange, stages, points, editingId }: P
       <KeepInView position={value} />
 
       {stages.map((stage) => (
-        <CircleMarker key={stage.id} center={[stage.latitude, stage.longitude]} radius={16} pathOptions={{ color: '#8e2bd6', fillOpacity: 0.2, weight: 2 }} interactive={false}>
+        <CircleMarker key={stage.id} center={[stage.latitude, stage.longitude]} radius={16} pathOptions={{ color: '#5b3fd9', fillOpacity: 0.2, weight: 2 }} interactive={false}>
           <Tooltip direction="top" permanent>
             {stage.name}
           </Tooltip>

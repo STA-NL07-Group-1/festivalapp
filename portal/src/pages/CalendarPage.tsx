@@ -5,7 +5,7 @@ import { useAsync } from '../lib/useAsync'
 
 const STATUSES: Performance['status'][] = ['gepland', 'vertraagd', 'verplaatst', 'geannuleerd']
 
-export function TimetablePage() {
+export function CalendarPage() {
   const stages = useAsync(() => api.get<Stage[]>('/stages'))
   const performances = useAsync(() => api.get<Performance[]>('/performances'))
   const [editing, setEditing] = useState<Performance | null>(null)
@@ -76,8 +76,11 @@ export function TimetablePage() {
   return (
     <section>
       <header className="page-header">
-        <h1>Timetable</h1>
-        <p className="muted">Wijzigingen zijn direct live in de app. Bezoekers met dit optreden in hun timetable krijgen een pushmelding.</p>
+        <h1>Kalender</h1>
+        <p className="muted">
+          Wijzigingen zijn direct live in de app. Bezoekers met dit optreden in hun kalender krijgen een pushmelding. Bezoekers kunnen zich voor elk
+          optreden aanmelden; vul alleen een maximum in als er weinig plek is.
+        </p>
       </header>
       <div className="toolbar">
         <select value={stageFilter} onChange={(e) => setStageFilter(e.target.value)} aria-label="Podium">
@@ -140,7 +143,7 @@ export function TimetablePage() {
               </label>
             ) : (
               <label>
-                Max. aanmeldingen (optioneel)
+                Max. aanmeldingen (leeg = geen maximum)
                 <input name="signupCapacity" type="number" min={1} />
               </label>
             )}

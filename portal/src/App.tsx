@@ -17,6 +17,7 @@ import {
 } from './api/client'
 import { connectRealtime, type RealtimeConnection } from './lib/realtime'
 import { roleText } from './lib/roles'
+import { NavIcon } from './components/icons'
 import { AnnouncementsPage } from './pages/AnnouncementsPage'
 import { CrowdPage } from './pages/CrowdPage'
 import { FestivalPage } from './pages/FestivalPage'
@@ -26,11 +27,11 @@ import { MapPointsPage } from './pages/MapPointsPage'
 import { SosPage } from './pages/SosPage'
 import { TeamPage } from './pages/TeamPage'
 import { TicketsPage } from './pages/TicketsPage'
-import { TimetablePage } from './pages/TimetablePage'
+import { CalendarPage } from './pages/CalendarPage'
 import { UsersPage } from './pages/UsersPage'
 import { RealtimeContext } from './lib/realtimeContext'
 
-type Page = 'sos' | 'meldingen' | 'timetable' | 'kaartpunten' | 'info' | 'gevonden' | 'drukte' | 'tickets' | 'gebruikers' | 'team' | 'festival'
+type Page = 'sos' | 'meldingen' | 'kalender' | 'kaartpunten' | 'info' | 'gevonden' | 'drukte' | 'tickets' | 'gebruikers' | 'team' | 'festival'
 
 interface Session {
   me: Me
@@ -200,17 +201,17 @@ export default function App() {
   const organiser = me.role === 'beheerder' || me.role === 'organisatie'
   const admin = me.role === 'beheerder'
   const pages: { id: Page; label: string; show: boolean }[] = [
-    { id: 'sos', label: `🚨 SOS${openSos ? ` (${openSos})` : ''}`, show: festival !== null },
-    { id: 'meldingen', label: '📣 Mededelingen', show: organiser },
-    { id: 'timetable', label: '🗓️ Timetable', show: organiser },
-    { id: 'kaartpunten', label: '📍 Kaartpunten', show: organiser },
-    { id: 'info', label: 'ℹ️ Festivalinfo', show: organiser },
-    { id: 'gevonden', label: '🧳 Gevonden voorwerpen', show: festival !== null },
-    { id: 'drukte', label: '👥 Drukte', show: festival !== null },
-    { id: 'tickets', label: '🎟️ Tickets', show: admin },
-    { id: 'gebruikers', label: '👤 Gebruikers', show: organiser },
-    { id: 'team', label: '🧑‍🤝‍🧑 Team', show: organiser },
-    { id: 'festival', label: '🎪 Festival', show: admin || me.platformRole !== null },
+    { id: 'sos', label: 'SOS', show: festival !== null },
+    { id: 'meldingen', label: 'Mededelingen', show: organiser },
+    { id: 'kalender', label: 'Kalender', show: organiser },
+    { id: 'kaartpunten', label: 'Kaartpunten', show: organiser },
+    { id: 'info', label: 'Festivalinfo', show: organiser },
+    { id: 'gevonden', label: 'Gevonden voorwerpen', show: festival !== null },
+    { id: 'drukte', label: 'Drukte', show: festival !== null },
+    { id: 'tickets', label: 'Tickets', show: admin },
+    { id: 'gebruikers', label: 'Gebruikers', show: organiser },
+    { id: 'team', label: 'Team', show: organiser },
+    { id: 'festival', label: 'Festival', show: admin || me.platformRole !== null },
   ]
   const visible = pages.filter((p) => p.show)
   // Na het wisselen van festival kan de huidige pagina niet meer bij je rol horen
@@ -252,7 +253,13 @@ export default function App() {
                 className={p.id === 'sos' && openSos ? 'alert' : ''}
                 onClick={() => setPage(p.id)}
               >
+                <NavIcon name={p.id} />
                 {p.label}
+                {p.id === 'sos' && openSos > 0 && (
+                  <span className="nav-count" aria-label={`${openSos} open`}>
+                    {openSos}
+                  </span>
+                )}
               </button>
             ))}
           </nav>
@@ -275,7 +282,7 @@ export default function App() {
         <main className="main" key={festivalId ?? 'geen'}>
           {current === 'sos' && <SosPage />}
           {current === 'meldingen' && <AnnouncementsPage />}
-          {current === 'timetable' && <TimetablePage />}
+          {current === 'kalender' && <CalendarPage />}
           {current === 'kaartpunten' && <MapPointsPage />}
           {current === 'info' && <InfoPage />}
           {current === 'gevonden' && <LostItemsPage me={me} />}

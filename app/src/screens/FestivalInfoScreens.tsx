@@ -2,6 +2,7 @@
 // huisregels en gevonden voorwerpen. Bovenaan staat de festivalkeuze (als je bij meer
 // festivals hoort), zodat je na het openen nog kunt kiezen van welk festival je het wilt zien.
 import { useEffect, useState, type ReactNode } from 'react'
+import { BagIcon } from '../components/icons'
 import { api, type FestivalInfo, type LostItem } from '../api/client'
 import { FestivalBar } from '../components/festival'
 import { BackLink, Empty, ErrorNote, Screen, Skeleton } from '../components/ui'
@@ -136,8 +137,8 @@ function LostItemsScreen({ onBack }: { onBack: () => void }) {
       <ul className="list">
         {items.data?.map((item) => (
           <li key={item.id} className="row static">
-            <span className="emoji" aria-hidden="true">
-              🧳
+            <span className="row-icon">
+              <BagIcon />
             </span>
             <span className="grow">
               <strong>{item.description}</strong>

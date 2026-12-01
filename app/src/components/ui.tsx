@@ -50,12 +50,9 @@ export function Toggle({ checked, onChange, label, disabled }: { checked: boolea
 }
 
 export function Avatar({ name, size = 40 }: { name: string; size?: number }) {
-  // Vaste kleur per naam, binnen het verloop van het logo
-  let hash = 0
-  for (const c of name) hash = (hash * 31 + c.charCodeAt(0)) | 0
-  const hue = 260 + (Math.abs(hash) % 80) - 40
+  // Neutraal grijs: kleur is in de app voor knoppen en "nu live", niet voor mensen
   return (
-    <span className="avatar" aria-hidden="true" style={{ width: size, height: size, background: `hsl(${hue} 80% 60%)`, fontSize: size * 0.4 }}>
+    <span className="avatar" aria-hidden="true" style={{ width: size, height: size, fontSize: size * 0.4 }}>
       {initials(name)}
     </span>
   )

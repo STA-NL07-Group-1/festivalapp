@@ -96,7 +96,7 @@ export function AnnouncementsPage() {
           {error && <p className="error">{error}</p>}
           {sent && (
             <div role="status">
-              <p className="success">Verstuurd ✓</p>
+              <p className="success">Verstuurd</p>
               {sent.translationFailed ? (
                 <p className="warning">Vertalen lukte niet. De mededeling is in de originele taal verstuurd, ook naar Engelstalige bezoekers.</p>
               ) : (
@@ -105,7 +105,7 @@ export function AnnouncementsPage() {
             </div>
           )}
           <button className={`button ${level === 'nood' ? 'danger' : 'primary'}`}>
-            {level === 'nood' ? '⚠️ Noodbericht versturen' : 'Versturen'}
+            {level === 'nood' ? 'Noodbericht versturen' : 'Versturen'}
           </button>
         </form>
 
