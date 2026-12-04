@@ -321,6 +321,9 @@ export const nl = {
   'assistant.placeholder': 'Stel je vraag…',
   'assistant.privacy': 'De assistent kent alleen openbare festivalinformatie. Deel geen persoonlijke gegevens.',
   'assistant.ask': 'Vragen',
+  'assistant.speak': 'Vraag inspreken',
+  'assistant.listening': 'Luistert…',
+  'assistant.readAloud': 'Antwoorden voorlezen',
 } as const
 
 export type TranslationKey = keyof typeof nl

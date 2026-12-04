@@ -322,4 +322,7 @@ export const en: Record<TranslationKey, string> = {
   'assistant.placeholder': 'Ask your question…',
   'assistant.privacy': 'The assistant only knows public festival information. Do not share personal details.',
   'assistant.ask': 'Ask',
+  'assistant.speak': 'Speak your question',
+  'assistant.listening': 'Listening…',
+  'assistant.readAloud': 'Read answers aloud',
 }
