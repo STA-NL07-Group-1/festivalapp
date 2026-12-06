@@ -12,12 +12,40 @@ export interface Config {
   appUrl: string
   vapid: { publicKey: string; privateKey: string; subject: string } | null
   iotDeviceKeys: Map<string, string> // sha256(sleutel) → apparaat-id
-  ai: { apiKey: string; model: string } | null
+  /** Taalmodel voor de chatbot; null = de chatbot gebruikt alleen de ingebouwde FAQ */
+  ai: AiConfig | null
   /** Mail via Resend; null = mails alleen in de log */
   mail: { apiKey: string; from: string } | null
   festivalTimeZone: string
   /** LibreTranslate voor het automatisch vertalen van mededelingen en info; null = niet vertalen */
   translate: { url: string; apiKey: string | null } | null
+}
+
+/**
+ * Ollama: een eigen taalmodel, op de eigen server of laptop (AI_BASE_URL, geen key nodig).
+ * Anthropic: een betaald taalmodel via internet (alleen AI_API_KEY).
+ */
+export interface AiConfig {
+  provider: 'ollama' | 'anthropic'
+  url: string
+  apiKey: string | null
+  model: string
+  /** Na deze tijd valt de chatbot terug op de FAQ */
+  timeoutMs: number
+}
+
+function loadAiConfig(): AiConfig | null {
+  const url = process.env.AI_BASE_URL?.trim().replace(/\/+$/, '')
+  const apiKey = process.env.AI_API_KEY?.trim() || null
+  const model = process.env.AI_MODEL?.trim()
+  const timeout = Number(process.env.AI_TIMEOUT_MS)
+  if (url) {
+    return { provider: 'ollama', url, apiKey, model: model || 'qwen3.5:2b', timeoutMs: timeout > 0 ? timeout : 12_000 }
+  }
+  if (apiKey) {
+    return { provider: 'anthropic', url: 'https://api.anthropic.com', apiKey, model: model || 'claude-haiku-5-5', timeoutMs: timeout > 0 ? timeout : 15_000 }
+  }
+  return null
 }
 
 function required(name: string, fallback?: string): string {
@@ -60,9 +88,7 @@ export function loadConfig(overrides: Partial<Config> = {}): Config {
         ? { publicKey: vapidPublic, privateKey: vapidPrivate, subject: process.env.VAPID_SUBJECT ?? 'mailto:team@example.org' }
         : null,
     iotDeviceKeys,
-    ai: process.env.AI_API_KEY
-      ? { apiKey: process.env.AI_API_KEY, model: process.env.AI_MODEL ?? 'claude-haiku-5-5' }
-      : null,
+    ai: loadAiConfig(),
     mail: process.env.RESEND_API_KEY
       ? { apiKey: process.env.RESEND_API_KEY, from: process.env.MAIL_FROM ?? 'Festival Buddy <no-reply@festivalbuddy.nl>' }
       : null,

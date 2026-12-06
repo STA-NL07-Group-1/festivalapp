@@ -27,6 +27,18 @@ services:
     volumes:
       - translate-models:/home/libretranslate/.local
 
+  # Eigen taalmodel voor de chatbot (optioneel): docker compose --profile ai up -d ollama
+  # Daarna één keer het model ophalen: docker compose exec ollama ollama pull qwen3.5:2b
+  # Of installeer Ollama gewoon zelf (winget install Ollama.Ollama); het adres is hetzelfde.
+  ollama:
+    image: ollama/ollama:latest
+    profiles: [ai]
+    ports:
+      - '127.0.0.1:11434:11434'
+    volumes:
+      - ollama-models:/root/.ollama
+
 volumes:
   pgdata:
   translate-models:
+  ollama-models:
