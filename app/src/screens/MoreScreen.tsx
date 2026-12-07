@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
 import { api, ApiError } from '../api/client'
 import {
   BagIcon,
@@ -18,6 +18,7 @@ import { AddTicketForm, FestivalList } from '../components/festival'
 import { BackLink, ErrorNote, Screen, Segmented, Toast, Toggle } from '../components/ui'
 import { useI18n } from '../i18n'
 import { disablePush, enablePush, getPushState, type PushState } from '../lib/push'
+import { canReadAloud, getRecognition, listen, readAloud } from '../lib/speech'
 import { useSession } from '../state/session'
 import { FestivalInfoScreen, type FestivalInfoView } from './FestivalInfoScreens'
 import { LegalScreen } from './LegalScreen'
@@ -370,6 +371,40 @@ function AssistantScreen({ onBack }: { onBack: () => void }) {
   const [error, setError] = useState(false)
   // Wacht op een antwoord: dan geen tweede vraag, anders komt het antwoord bij de verkeerde vraag te staan
   const waiting = history.at(-1)?.answer === null
+  // Spraakbediening (issue #32): vraag inspreken (FR-39) en antwoord laten voorlezen (FR-40)
+  const [Recognition] = useState(() => getRecognition())
+  const [voiceOut] = useState(() => canReadAloud())
+  const [listening, setListening] = useState(false)
+  const [speakAnswers, setSpeakAnswers] = useState(false)
+  const stopListening = useRef<(() => void) | null>(null)
+
+  // Stop microfoon en voorlezen als de bezoeker het scherm verlaat
+  useEffect(
+    () => () => {
+      stopListening.current?.()
+      if (voiceOut) window.speechSynthesis.cancel()
+    },
+    [voiceOut],
+  )
+
+  function startListening() {
+    if (!Recognition || listening) return
+    setError(false)
+    setListening(true)
+    stopListening.current = listen(Recognition, locale, {
+      onText: setQuestion,
+      onEnd: () => setListening(false),
+      onError: () => {
+        setListening(false)
+        setError(true)
+      },
+    })
+  }
+
+  function toggleSpeakAnswers() {
+    if (speakAnswers) window.speechSynthesis.cancel()
+    setSpeakAnswers(!speakAnswers)
+  }
 
   async function ask(event: FormEvent) {
     event.preventDefault()
@@ -381,6 +416,7 @@ function AssistantScreen({ onBack }: { onBack: () => void }) {
     try {
       const { answer } = await api.post<{ answer: string }>('/chatbot', { question: q, locale })
       setHistory((h) => h.map((item, i) => (i === h.length - 1 ? { ...item, answer } : item)))
+      if (speakAnswers && voiceOut) readAloud(answer, locale)
     } catch {
       setHistory((h) => h.slice(0, -1))
       setQuestion(q)
@@ -413,10 +449,27 @@ function AssistantScreen({ onBack }: { onBack: () => void }) {
           maxLength={500}
           aria-label={t('assistant.placeholder')}
         />
+        {Recognition && (
+          <button
+            type="button"
+            className="button small"
+            onClick={startListening}
+            disabled={waiting || listening}
+            aria-label={t(listening ? 'assistant.listening' : 'assistant.speak')}
+            title={t(listening ? 'assistant.listening' : 'assistant.speak')}
+          >
+            {listening ? '…' : '🎤'}
+          </button>
+        )}
         <button className="button primary small" disabled={waiting}>
           {t('assistant.ask')}
         </button>
       </form>
+      {voiceOut && (
+        <button type="button" className="button small" aria-pressed={speakAnswers} onClick={toggleSpeakAnswers}>
+          {speakAnswers ? '🔊' : '🔇'} {t('assistant.readAloud')}
+        </button>
+      )}
       <p className="muted small">{t('assistant.privacy')}</p>
     </Screen>
   )
