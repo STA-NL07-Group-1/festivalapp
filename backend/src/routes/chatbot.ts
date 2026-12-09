@@ -32,6 +32,27 @@ export const FAQ: FaqItem[] = [
 
 type Locale = 'nl' | 'en'
 
+// Woorden die op nood wijzen. Bij nood verwijst de assistent altijd naar 112 en de SOS-knop,
+// nog voor de timetable, de FAQ of het taalmodel (NFR-22). Bij twijfel liever een keer te vaak.
+const EMERGENCY_WORDS = [
+  'help', 'nood', 'noodgeval', 'sos', '112', 'ambulance', 'flauw', 'flauwgevallen', 'onwel', 'bewusteloos',
+  'reanimatie', 'reanimeren', 'bloedt', 'bloeden', 'gewond', 'overdosis',
+  'emergency', 'unconscious', 'fainted', 'bleeding', 'injured', 'overdose',
+]
+const EMERGENCY_PHRASES = ['hulp nodig', 'ademt niet', 'need help', 'not breathing']
+
+export const EMERGENCY_ANSWER: Record<Locale, string> = {
+  nl: 'Bel bij levensgevaar meteen 112. Druk ook op de SOS-knop in de app, dan weten EHBO en security waar je bent. De EHBO-post staat naast het hoofdpodium.',
+  en: 'In a life-threatening situation, call 112 right away. Also press the SOS button in the app, so first aid and security know where you are. First aid is next to the main stage.',
+}
+
+/** Wijst de vraag op nood? Losse woorden moeten helemaal kloppen ("helpen" is geen "help"). */
+export function isEmergency(question: string): boolean {
+  const q = question.toLowerCase()
+  const tokens = q.split(/[^\p{L}\p{N}]+/u)
+  return EMERGENCY_WORDS.some((w) => tokens.includes(w)) || EMERGENCY_PHRASES.some((p) => q.includes(p))
+}
+
 /** Vraag en antwoord uit het portal, al in de taal van de gebruiker */
 export interface FestivalFaq {
   question: string
@@ -72,6 +93,7 @@ function formatTime(date: Date, locale: Locale, timeZone: string): string {
 }
 
 export function answerWithoutAi(question: string, locale: Locale, program: ProgramRow[], timeZone: string, festivalFaq: FestivalFaq[] = []): string {
+  if (isEmergency(question)) return EMERGENCY_ANSWER[locale]
   const q = question.toLowerCase()
   const artist = program.find((p) => q.includes(p.artist.toLowerCase()))
   if (artist) {
@@ -173,6 +195,8 @@ export function chatbotRoutes(r: Router, deps: Deps): void {
   r.post('/chatbot', { operationId: 'askChatbot', rateLimit: { limit: 10, windowMs: 60_000 } }, async (ctx) => {
     const { question, locale = 'nl' } = ctx.body as { question: string; locale?: Locale }
     const festivalId = requireFestival(ctx)
+    // Nood gaat voor alles, ook als het taalmodel aan staat
+    if (isEmergency(question)) return { status: 200, body: { answer: EMERGENCY_ANSWER[locale] } }
     const { rows } = await deps.db.query<ProgramRow>(
       `SELECT p.artist, s.name AS stage, p.starts_at, p.status
          FROM performances p JOIN stages s ON s.id = p.stage_id
